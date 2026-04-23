@@ -20,6 +20,8 @@ def signup(request):
             
         
         else:
+            if User.objects.filter(username=uname).exists():
+                return HttpResponse("Username already exists")
             my_user = User.objects.create_user(uname, email, pass1)
             my_user.save()
             return redirect('login')
